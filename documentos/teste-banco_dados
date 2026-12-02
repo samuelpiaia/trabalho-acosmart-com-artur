@@ -1,0 +1,75 @@
+USE acosmart;
+
+INSERT INTO clientes (cpf_cnpj, nome_razao, email, telefone, endereco) VALUES
+('12.345.678/0001-90', 'Metalúrgica Horizonte Ltda', 'compras@metalhorizonte.com.br', '(11) 3456-7890', 'Av. Industrial, 1500 - Guarulhos, SP'),
+('98.765.432/0001-10', 'Construtora Viga Forte S.A.', 'suprimentos@vigaforte.com.br', '(19) 3211-4455', 'Rod. Anhanguera, Km 98 - Campinas, SP'),
+('456.789.123-00', 'Carlos Eduardo Mendes (Serralheria)', 'carlos.serralheria@gmail.com', '(11) 98765-4321', 'Rua das Oficinas, 42 - Santo André, SP'),
+('33.222.111/0001-55', 'Implementos Agrícolas Boa Safra', 'engenharia@boasafra.ind.br', '(16) 3344-9900', 'Distrito Industrial II, Lote 14 - Ribeirão Preto, SP');
+
+INSERT INTO colaborador (perfil, nome, email, senha, status) VALUES
+('Administrador', 'Roberto Almeida', 'roberto.almeida@acosmart.com.br', '$2y$10$exemploHashSenhaAdmin123', 'Ativo'),
+('Operador', 'Marcos Vinícius Silva', 'marcos.silva@acosmart.com.br', '$2y$10$exemploHashSenhaOp01', 'Ativo'),
+('Operador', 'Juliana Costa', 'juliana.costa@acosmart.com.br', '$2y$10$exemploHashSenhaOp02', 'Ativo'),
+('Comercial', 'Fernanda Lima', 'fernanda.lima@acosmart.com.br', '$2y$10$exemploHashSenhaCom01', 'Ativo'),
+('Operador', 'Tiago Souza', 'tiago.souza@acosmart.com.br', '$2y$10$exemploHashSenhaOp03', 'Inativo');
+
+INSERT INTO Fornecedores (cnpj, email, cidade, razao_social, telefone) VALUES
+('11.111.222/0001-33', 'vendas@usinabrasil.com.br', 'Ipatinga - MG', 'Usina Siderúrgica Brasil S.A.', '(31) 3829-1000'),
+('22.333.444/0001-44', 'contato@inoxsul.com.br', 'Caxias do Sul - RS', 'InoxSul Distribuidora de Metais Ltda', '(54) 3228-5500'),
+('55.666.777/0001-88', 'comercial@aluminorte.com.br', 'Sorocaba - SP', 'AlumiNorte Chapas e Perfis Ltda', '(15) 3234-7788');
+
+INSERT INTO pedido (ID_cliente, data_pedido, prazo_entrega, valor_total, status) VALUES
+(1, '2026-11-25 09:30:00', '2026-12-05', 14500.00, 'Em Produção'),
+(2, '2026-11-28 14:15:00', '2026-12-10', 32800.50, 'Aguardando Corte'),
+(3, '2026-11-20 11:00:00', '2026-11-30', 2150.00, 'Concluído'),
+(4, '2026-12-01 16:45:00', '2026-12-15', 18900.00, 'Aprovado');
+
+INSERT INTO colaborador_pedidos (ID_pedidos, ID_usuarios) VALUES
+(1, 4),
+(1, 2),
+(2, 4),
+(2, 3),
+(3, 2),
+(4, 1);
+
+INSERT INTO Alertas (ID_usuario, mensagem, nivel, data, tipo, resolvido) VALUES
+(1, 'Manutenção preventiva da Guilhotina Hidráulica vence em 3 dias.', 'Médio', '2026-12-01 08:00:00', 'Manutenção', FALSE),
+(2, 'Pressão do gás auxiliar abaixo do ideal na Corte Laser 01.', 'Alto', '2026-12-02 10:20:00', 'Operacional', FALSE),
+(1, 'Estoque de Chapa Aço Carbono 1020 (3mm) atingiu nível mínimo.', 'Baixo', '2026-11-29 15:40:00', 'Estoque', TRUE);
+
+INSERT INTO Maquinas (ID_colaborador, tipo, nome, status, capacidade, ultima_manutencao) VALUES
+(2, 'Corte a Laser Fibra', 'Laser Fiber 6000W - M01', 'Operando', 'Até 25mm Aço Carbono', '2026-10-15'),
+(3, 'Corte Plasma CNC', 'Plasma Alta Definição - M02', 'Disponível', 'Até 38mm Aço Carbono', '2026-11-01'),
+(NULL, 'Guilhotina Hidráulica', 'Guilhotina CNC 3000mm - M03', 'Manutenção', 'Até 12mm Chapa', '2026-09-10');
+
+INSERT INTO Log_cortes (ID_maquina, status, data_inicio, data_fim, operador) VALUES
+(1, 'Concluído', '2026-11-26 08:10:00', '2026-11-26 11:45:00', 'Marcos Vinícius Silva'),
+(1, 'Em Andamento', '2026-12-02 13:30:00', NULL, 'Marcos Vinícius Silva'),
+(2, 'Concluído', '2026-11-29 09:00:00', '2026-11-29 14:20:00', 'Juliana Costa');
+
+INSERT INTO Retalhos (ID_maquina, status, quantidade, material, espessura_mm, comprimento_mm, largura_mm) VALUES
+(1, 'Disponível', 4, 'Aço Carbono SAE 1020', 3.00, 1200.00, 450.00),
+(1, 'Disponível', 2, 'Aço Inox 304 Escovado', 1.50, 850.00, 300.00),
+(2, 'Reservado', 1, 'Aço Carbono A36', 12.70, 1500.00, 600.00);
+
+INSERT INTO Materiais (ID_Fornecedor, nome, tipo, unidade, espessura_mm, descricao) VALUES
+(1, 'Chapa Aço Carbono SAE 1020', 'Aço Carbono', 'Chapa 3000x1200mm', 3.00, 'Chapa laminada a frio para corte laser e dobra.'),
+(1, 'Chapa Estrutural ASTM A36', 'Aço Estrutural', 'Chapa 6000x1500mm', 12.70, 'Chapa grossa para estruturas metálicas e implementos.'),
+(2, 'Chapa Aço Inox 304', 'Aço Inoxidável', 'Chapa 2000x1000mm', 1.50, 'Acabamento escovado com película protetora.'),
+(3, 'Chapa Alumínio Naval 5052', 'Alumínio', 'Chapa 3000x1250mm', 2.00, 'Alta resistência à corrosão.');
+
+INSERT INTO Materiais_maquinas (ID_maquina, ID_material) VALUES
+(1, 1),
+(1, 3),
+(1, 4),
+(2, 1),
+(2, 2),
+(3, 1),
+(3, 4);
+
+INSERT INTO Materiais_fornecedores (ID_fornecedor, ID_materiais) VALUES
+(1, 1),
+(1, 2),
+(2, 3),
+(3, 4),
+(2, 1);
